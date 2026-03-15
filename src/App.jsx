@@ -476,7 +476,7 @@ function LoginPage({ onBack, onSignUpClick }) {
 
     // Redirect to Malaysia ERP login endpoint — sets cookies and redirects to /dashboard
     const params = new URLSearchParams({ email: loginEmail, password: loginPassword });
-    window.location.href = `http://localhost:3000/api/auth/login-redirect?${params.toString()}`;
+    window.location.href = `https://malaysia-erp-8cc2.vercel.app/api/auth/login-redirect?${params.toString()}`;
   };
 
   const handleSubmit = (e) => {
