@@ -459,8 +459,10 @@ function LoginPage({ onBack, onSignUpClick }) {
     setLoading(true);
     setError("");
 
-    // Validate locally first
-    const user = DEMO_USERS.find(u => u.email === loginEmail && u.password === loginPassword);
+    // Check hardcoded users + users created via signup (stored in localStorage)
+    const customUsers = JSON.parse(localStorage.getItem("nexa-custom-users") || "[]");
+    const allUsers = [...DEMO_USERS, ...customUsers];
+    const user = allUsers.find(u => u.email === loginEmail && u.password === loginPassword);
     if (!user) {
       setError("Invalid email or password");
       setLoading(false);
